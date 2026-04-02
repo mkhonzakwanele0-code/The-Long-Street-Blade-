@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Long Street Blade – Cape Town Barber Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F5EFE0;
+      --warm-white: #FAF7F2;
+      --ink: #1A1208;
+      --espresso: #2E1B0E;
+      --amber: #C8830A;
+      --amber-light: #E9A82B;
+      --rust: #8B3A1A;
+      --sage: #4A5A4A;
+      --border: rgba(200, 131, 10, 0.25);
+      --shadow: 0 8px 40px rgba(26,18,8,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(26,18,8,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--amber-light);
+      letter-spacing: 0.02em;
+    }
+    .logo-tagline {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(200,131,10,0.7);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    nav { display: flex; gap: 2.2rem; align-items: center; }
+    nav a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--amber);
+      transition: width 0.3s;
+    }
+    nav a:hover { color: var(--amber-light); }
+    nav a:hover::after { width: 100%; }
+    nav .book-btn {
+      background: var(--amber);
+      color: var(--ink);
+      padding: 0.5rem 1.2rem;
+      border-radius: 2px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      transition: background 0.2s;
+    }
+    nav .book-btn:hover { background: var(--amber-light); }
+    nav .book-btn::after { display: none; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 72px;
+      background: var(--espresso);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 5vw 6rem 8vw;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid var(--amber);
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 1px;
+      margin-bottom: 2rem;
+      width: fit-content;
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.04;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--amber-light);
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(245,239,224,0.7);
+      line-height: 1.7;
+      max-width: 420px;
+      margin-bottom: 2.8rem;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .btn-primary {
+      background: var(--amber);
+      color: var(--ink);
+      padding: 1rem 2.2rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); }
+    .btn-ghost {
+      color: var(--cream);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(245,239,224,0.4);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--amber); color: var(--amber-light); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7) sepia(0.3);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--espresso) 0%, transparent 40%);
+    }
+    .hero-stat-strip {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(26,18,8,0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      border-top: 1px solid var(--border);
+    }
+    .stat {
+      flex: 1;
+      padding: 1.4rem 2rem;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--amber-light);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,239,224,0.55);
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--amber), transparent);
+      border: none;
+    }
+
+    /* ── SECTION SHELL ── */
+    section { padding: 6rem 8vw; }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--amber); }
+    .section-sub {
+      font-size: 1rem;
+      color: rgba(26,18,8,0.6);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--warm-white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+      border: 1.5px solid var(--border);
+    }
+    .service-card {
+      background: var(--warm-white);
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .service-card:hover { background: var(--cream); }
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+    .service-desc {
+      font-size: 0.88rem;
+      color: rgba(26,18,8,0.6);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+    .service-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--amber);
+    }
+    .service-price span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: rgba(26,18,8,0.45);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--espresso);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5vw;
+      align-items: center;
+    }
+    #about .section-title { color: var(--cream); }
+    #about .section-sub { color: rgba(245,239,224,0.6); }
+    .about-img-wrap {
+      position: relative;
+      height: 520px;
+    }
+    .about-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 2px;
+      filter: sepia(0.2) brightness(0.85);
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      background: var(--amber);
+      color: var(--ink);
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .about-badge .big { font-size: 2rem; }
+    .about-badge .small { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; font-family: 'DM Sans', sans-serif; }
+    .about-features { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+    .feature { display: flex; gap: 1rem; align-items: flex-start; }
+    .feature-dot { width: 8px; height: 8px; background: var(--amber); border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+    .feature p { font-size: 0.9rem; color: rgba(245,239,224,0.7); line-height: 1.6; }
+    .feature strong { color: var(--amber-light); font-weight: 500; }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--cream); padding-bottom: 4rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 260px 260px;
+      gap: 8px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: sepia(0.15) brightness(0.9);
+      transition: transform 0.5s, filter 0.3s;
+    }
+    .gallery-item:hover img { transform: scale(1.05); filter: sepia(0) brightness(1); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(26,18,8,0.5) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--warm-white); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .review-card {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 2rem;
+      border-radius: 2px;
+      position: relative;
+    }
+    .review-stars { color: var(--amber); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .review-text {
+      font-size: 0.92rem;
+      color: rgba(26,18,8,0.75);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .review-author { display: flex; align-items: center; gap: 0.8rem; }
+    .review-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--amber);
+    }
+    .review-name { font-weight: 600; font-size: 0.9rem; color: var(--ink); }
+    .review-date { font-size: 0.75rem; color: rgba(26,18,8,0.4); font-family: 'DM Mono', monospace; }
+
+    /* Review Form */
+    .review-form-wrap {
+      background: var(--ink);
+      padding: 3rem;
+      border-radius: 2px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .review-form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+    .review-form-sub { font-size: 0.88rem; color: rgba(245,239,224,0.5); margin-bottom: 2rem; }
+    .star-picker { display: flex; gap: 0.3rem; margin-bottom: 1.8rem; }
+    .star-picker span {
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: rgba(245,239,224,0.2);
+      transition: color 0.15s;
+      user-select: none;
+    }
+    .star-picker span.active { color: var(--amber); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,239,224,0.5); font-family: 'DM Mono', monospace; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: rgba(245,239,224,0.06);
+      border: 1px solid rgba(200,131,10,0.25);
+      color: var(--cream);
+      padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      border-radius: 2px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--amber); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select option { background: var(--ink); }
+    .submit-btn {
+      background: var(--amber);
+      color: var(--ink);
+      border: none;
+      padding: 0.9rem 2rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s;
+      width: 100%;
+    }
+    .submit-btn:hover { background: var(--amber-light); }
+    .form-success {
+      display: none;
+      background: rgba(74,90,74,0.3);
+      border: 1px solid var(--sage);
+      color: #a8d0a8;
+      padding: 1rem;
+      border-radius: 2px;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--espresso);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5vw;
+      align-items: start;
+    }
+    #contact .section-title { color: var(--cream); }
+    #contact .section-sub { color: rgba(245,239,224,0.6); }
+    .contact-items { display: flex; flex-direction: column; gap: 1.8rem; }
+    .contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: rgba(200,131,10,0.15);
+      border: 1px solid var(--amber);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 0.3rem;
+    }
+    .contact-val { color: var(--cream); font-size: 0.95rem; line-height: 1.5; }
+
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    .hours-table td {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(200,131,10,0.1);
+      font-size: 0.88rem;
+      color: rgba(245,239,224,0.7);
+    }
+    .hours-table td:last-child { text-align: right; color: var(--amber-light); }
+    .hours-table .closed { color: rgba(245,239,224,0.3) !important; }
+
+    /* Map placeholder */
+    .map-placeholder {
+      width: 100%;
+      height: 300px;
+      background: rgba(200,131,10,0.06);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(245,239,224,0.3);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      font-family: 'DM Mono', monospace;
+      overflow: hidden;
+      position: relative;
+    }
+    .map-placeholder iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      opacity: 0.7;
+      filter: sepia(0.6) saturate(0.5);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 3rem 8vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--amber-light);
+    }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(245,239,224,0.3);
+      font-family: 'DM Mono', monospace;
+    }
+    .footer-links { display: flex; gap: 1.8rem; }
+    .footer-links a {
+      font-size: 0.78rem;
+      color: rgba(245,239,224,0.4);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--amber); }
+
+    /* ── BOOKING SECTION ── */
+    #booking {
+      background: var(--ink);
+      padding: 6rem 8vw;
+    }
+    #booking .section-title { color: var(--cream); }
+    #booking .section-sub { color: rgba(245,239,224,0.6); }
+
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5vw;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .booking-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .booking-info-card {
+      background: rgba(200,131,10,0.07);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 1.6rem 1.8rem;
+    }
+    .booking-info-card h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--amber-light);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .booking-info-card p {
+      font-size: 0.85rem;
+      color: rgba(245,239,224,0.55);
+      line-height: 1.65;
+    }
+    .booking-quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .quick-link-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.95rem 1.4rem;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+    .quick-link-btn:hover { opacity: 0.88; transform: translateY(-2px); }
+    .quick-link-btn.whatsapp { background: #25D366; color: #fff; }
+    .quick-link-btn.email { background: var(--amber); color: var(--ink); }
+    .quick-link-btn .ql-icon { font-size: 1.2rem; }
+
+    /* Booking Form */
+    .booking-form-box {
+      background: rgba(245,239,224,0.04);
+      border: 1px solid rgba(200,131,10,0.3);
+      border-radius: 2px;
+      padding: 2.8rem;
+    }
+    .booking-form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+    .booking-form-sub {
+      font-size: 0.83rem;
+      color: rgba(245,239,224,0.45);
+      margin-bottom: 2rem;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.06em;
+    }
+    .booking-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .booking-form-row.three {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .booking-notify-row {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .notify-option {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      border: 1px solid rgba(200,131,10,0.3);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      font-size: 0.82rem;
+      color: rgba(245,239,224,0.6);
+      user-select: none;
+    }
+    .notify-option input[type="checkbox"] { accent-color: var(--amber); width: 15px; height: 15px; }
+    .notify-option.checked {
+      border-color: var(--amber);
+      background: rgba(200,131,10,0.1);
+      color: var(--amber-light);
+    }
+    .notify-option .no-icon { font-size: 1rem; }
+    .booking-note {
+      font-size: 0.75rem;
+      color: rgba(245,239,224,0.3);
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+    .book-submit-btn {
+      background: var(--amber);
+      color: var(--ink);
+      border: none;
+      padding: 1rem 2rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s;
+      width: 100%;
+    }
+    .book-submit-btn:hover { background: var(--amber-light); transform: translateY(-2px); }
+
+    /* ── THANK YOU MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,18,8,0.82);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: var(--espresso);
+      border: 1px solid var(--amber);
+      border-radius: 4px;
+      padding: 3.5rem 3rem;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+      animation: modalPop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.8) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.2rem;
+      display: block;
+      animation: bounceIn 0.6s 0.2s ease both;
+    }
+    @keyframes bounceIn {
+      0%   { transform: scale(0); }
+      60%  { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--amber-light);
+      margin-bottom: 0.8rem;
+    }
+    .modal-msg {
+      font-size: 0.95rem;
+      color: rgba(245,239,224,0.7);
+      line-height: 1.7;
+      margin-bottom: 0.5rem;
+    }
+    .modal-detail {
+      font-size: 0.8rem;
+      color: rgba(245,239,224,0.38);
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.06em;
+      margin-bottom: 2rem;
+    }
+    .modal-sent-badges {
+      display: flex;
+      gap: 0.7rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .sent-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .sent-badge.wa { background: rgba(37,211,102,0.15); color: #25D366; border: 1px solid rgba(37,211,102,0.35); }
+    .sent-badge.em { background: rgba(200,131,10,0.15); color: var(--amber-light); border: 1px solid rgba(200,131,10,0.35); }
+    .modal-close-btn {
+      background: var(--amber);
+      color: var(--ink);
+      border: none;
+      padding: 0.85rem 2.5rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .modal-close-btn:hover { background: var(--amber-light); }
+    .modal-close-x {
+      position: absolute;
+      top: 1.2rem; right: 1.4rem;
+      background: none;
+      border: none;
+      color: rgba(245,239,224,0.3);
+      font-size: 1.3rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .modal-close-x:hover { color: var(--amber); }
+
+    @media (max-width: 900px) {
+      .booking-wrap { grid-template-columns: 1fr; }
+      .booking-form-row { grid-template-columns: 1fr; }
+      .booking-form-row.three { grid-template-columns: 1fr 1fr; }
+      .booking-form-box { padding: 2rem 1.5rem; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-left > * {
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+    .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+    .hero-left > *:nth-child(4) { animation-delay: 0.55s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { height: 340px; }
+      .hero-overlay { background: linear-gradient(0deg, var(--espresso) 0%, transparent 60%); }
+      .services-grid { grid-template-columns: 1fr; }
+      #about { grid-template-columns: 1fr; }
+      .about-img-wrap { height: 320px; }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: auto; }
+      .gallery-item:first-child { grid-column: span 1; grid-row: span 1; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      #contact { grid-template-columns: 1fr; }
+      nav { gap: 1rem; }
+      nav a:not(.book-btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="logo">
+    <span class="logo-name">The Long Street Blade</span>
+    <span class="logo-tagline">Est. 2009 · Cape Town</span>
+  </div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#about">Our Story</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="#booking" class="book-btn">Book Now</a>
+  </nav>
+</header>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-left">
+    <span class="hero-badge">✦ Award-winning barbers · Long Street, CT</span>
+    <h1 class="hero-headline">
+      Sharp cuts.<br/>
+      <em>Sharper</em><br/>
+      character.
+    </h1>
+    <p class="hero-desc">
+      Cape Town's finest traditional barbershop, where old-world craft meets modern precision. Step in, settle back, leave looking legendary.
+    </p>
+    <div class="hero-cta">
+      <a href="#booking" class="btn-primary">Book an Appointment</a>
+      <a href="#services" class="btn-ghost">View services →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=80" alt="Barber at work"/>
+    <div class="hero-overlay"></div>
+    <div class="hero-stat-strip">
+      <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Years open</span></div>
+      <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Google rating</span></div>
+      <div class="stat"><span class="stat-num">8k+</span><span class="stat-label">Happy clients</span></div>
+      <div class="stat"><span class="stat-num">6</span><span class="stat-label">Master barbers</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <span class="section-label">✦ What we offer</span>
+  <h2 class="section-title">Our <em>Services</em></h2>
+  <p class="section-sub">Every service is performed by a trained master barber — no apprentices, no shortcuts.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">✂️</span>
+      <div class="service-name">Classic Cut</div>
+      <p class="service-desc">A timeless cut tailored to your face shape. Includes a warm towel finish and styled with your choice of product.</p>
+      <div class="service-price">R180 <span>/ 40 min</span></div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🪒</span>
+      <div class="service-name">Hot Towel Shave</div>
+      <p class="service-desc">A full traditional straight-razor shave with hot towels, pre-shave oil, lather, and a soothing aftershave balm.</p>
+      <div class="service-price">R220 <span>/ 45 min</span></div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💈</span>
+      <div class="service-name">The Full Works</div>
+      <p class="service-desc">Our signature package — cut, shave, eyebrow cleanup, and a scalp massage. The complete gentleman's treatment.</p>
+      <div class="service-price">R390 <span>/ 90 min</span></div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🧔</span>
+      <div class="service-name">Beard Sculpt</div>
+      <p class="service-desc">Precision beard shaping, line-up, and conditioning treatment to keep your beard defined and healthy.</p>
+      <div class="service-price">R150 <span>/ 30 min</span></div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">⚡</span>
+      <div class="service-name">Fade & Design</div>
+      <p class="service-desc">Skin fade to any length with optional razor-art design. Precision is our language; your hair is the canvas.</p>
+      <div class="service-price">R250 <span>/ 50 min</span></div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🧴</span>
+      <div class="service-name">Scalp Treatment</div>
+      <p class="service-desc">A deep-cleanse scalp massage using therapeutic oils. Stimulates growth, relieves tension, and resets your week.</p>
+      <div class="service-price">R130 <span>/ 25 min</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="about-img-wrap">
+    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80" alt="Master barber at work"/>
+    <div class="about-badge">
+      <span class="big">15</span>
+      <span class="small">Years of craft</span>
+    </div>
+  </div>
+  <div>
+    <span class="section-label">✦ Our story</span>
+    <h2 class="section-title">Born on <em>Long Street,</em><br/>Built on craft</h2>
+    <p class="section-sub">The Long Street Blade opened its doors in 2009, in the heart of one of Cape Town's most iconic streets. What started as a one-chair dream has grown into the city's most respected traditional barbershop.</p>
+    <div class="about-features">
+      <div class="feature"><div class="feature-dot"></div><p><strong>Master-trained barbers</strong> — every barber on our team holds a formal apprenticeship and has at least five years of chair experience.</p></div>
+      <div class="feature"><div class="feature-dot"></div><p><strong>Locally sourced products</strong> — we partner with Cape Town-based grooming brands committed to clean, sustainable ingredients.</p></div>
+      <div class="feature"><div class="feature-dot"></div><p><strong>A space to exhale</strong> — no TV noise, no rush. Good music, great conversation, and the smell of quality leather.</p></div>
+      <div class="feature"><div class="feature-dot"></div><p><strong>Giving back</strong> — every month we offer free cuts to first-time job seekers through our <em>Sharp Start</em> programme.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery">
+  <span class="section-label">✦ The work</span>
+  <h2 class="section-title">Fresh out <em>the chair</em></h2>
+  <p class="section-sub">A glimpse into the craft we bring to every client, every day.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=700&q=80" alt="Classic fade haircut"/>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=500&q=80" alt="Barber tools and scissors"/>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1580618864194-0822d94e0cd8?w=500&q=80" alt="Straight razor shave"/>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1633681122987-9c5e56913373?w=500&q=80" alt="Barber shop interior"/>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=500&q=80" alt="Skin fade cut"/>
+      <div class="gallery-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══ REVIEWS ══ -->
+<section id="reviews">
+  <span class="section-label">✦ What clients say</span>
+  <h2 class="section-title">Real words from <em>real regulars</em></h2>
+  <p class="section-sub">We let the work — and the people — speak for themselves.</p>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I've been to barbers all over the country and this is by far the best. The attention to detail with my beard sculpt was something else entirely. Left feeling like a whole new person."</p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Sipho M."/>
+        <div>
+          <div class="review-name">Sipho M.</div>
+          <div class="review-date">March 2025</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The hot towel shave experience here is absolutely unmatched. It's not just a haircut — it's a ritual. I come every two weeks and I'd never go anywhere else. Highly recommend to every man in Cape Town."</p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://randomuser.me/api/portraits/men/44.jpg" alt="James R."/>
+        <div>
+          <div class="review-name">James R.</div>
+          <div class="review-date">February 2025</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Brought my son here for his first proper cut. The barber took so much care, explained everything, and made him feel completely at ease. We're both now regulars. The Full Works package is worth every cent."</p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://randomuser.me/api/portraits/men/22.jpg" alt="Deon V."/>
+        <div>
+          <div class="review-name">Deon V.</div>
+          <div class="review-date">January 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── REVIEW FORM ── -->
+  <div class="review-form-wrap">
+    <div class="review-form-title">Leave your review</div>
+    <p class="review-form-sub">Had a great experience? We'd love to hear about it.</p>
+    <div class="star-picker" id="starPicker">
+      <span data-val="1">★</span>
+      <span data-val="2">★</span>
+      <span data-val="3">★</span>
+      <span data-val="4">★</span>
+      <span data-val="5">★</span>
+    </div>
+    <input type="hidden" id="ratingVal" value="0"/>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your name</label>
+        <input type="text" id="rName" placeholder="e.g. Thabo M."/>
+      </div>
+      <div class="form-group">
+        <label>Service received</label>
+        <select id="rService">
+          <option value="">Select a service…</option>
+          <option>Classic Cut</option>
+          <option>Hot Towel Shave</option>
+          <option>The Full Works</option>
+          <option>Beard Sculpt</option>
+          <option>Fade & Design</option>
+          <option>Scalp Treatment</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Your review</label>
+      <textarea id="rText" placeholder="Tell us about your experience…"></textarea>
+    </div>
+    <button class="submit-btn" onclick="submitReview()">Submit Review</button>
+    <div class="form-success" id="formSuccess">✓ Thank you! Your review has been received and will appear after moderation.</div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══ BOOKING SECTION ══ -->
+<section id="booking">
+  <span class="section-label">✦ Reserve your seat</span>
+  <h2 class="section-title">Book your <em>appointment</em></h2>
+  <p class="section-sub">Fill in the form below and we'll confirm your slot instantly via WhatsApp or email — your choice.</p>
+
+  <div class="booking-wrap">
+
+    <!-- Left: info cards + quick links -->
+    <div class="booking-info">
+      <div class="booking-info-card">
+        <h4>💈 Walk-ins always welcome</h4>
+        <p>No booking? No problem. Walk-ins are always welcome, though booking ahead guarantees your preferred time slot and barber.</p>
+      </div>
+      <div class="booking-info-card">
+        <h4>⏱ Arrive 5 minutes early</h4>
+        <p>We respect your time — and everyone else's. Arriving a few minutes before your slot keeps the chair warm and the day running smooth.</p>
+      </div>
+      <div class="booking-info-card">
+        <h4>🔄 Need to reschedule?</h4>
+        <p>Life happens. Just WhatsApp us at least 2 hours before your appointment and we'll sort you out, no stress.</p>
+      </div>
+
+      <div style="padding-top:0.5rem;">
+        <p style="font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--amber);margin-bottom:1rem;">✦ Prefer to book directly?</p>
+        <div class="booking-quick-links">
+          <a class="quick-link-btn whatsapp" href="https://wa.me/27823456789?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment%20at%20The%20Long%20Street%20Blade." target="_blank" rel="noopener">
+            <span class="ql-icon">💬</span> WhatsApp Us · +27 82 345 6789
+          </a>
+          <a class="quick-link-btn email" href="mailto:bookings@longstreetblade.co.za?subject=Appointment%20Request&body=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">
+            <span class="ql-icon">✉️</span> Email Us · bookings@longstreetblade.co.za
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: booking form -->
+    <div class="booking-form-box">
+      <div class="booking-form-title">Reserve your slot</div>
+      <div class="booking-form-sub">✦ Instant confirmation sent to you</div>
+
+      <div class="booking-form-row">
+        <div class="form-group">
+          <label>First name</label>
+          <input type="text" id="bFirstName" placeholder="e.g. Thabo"/>
+        </div>
+        <div class="form-group">
+          <label>Last name</label>
+          <input type="text" id="bLastName" placeholder="e.g. Mokoena"/>
+        </div>
+      </div>
+
+      <div class="booking-form-row">
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" id="bPhone" placeholder="+27 82 000 0000"/>
+        </div>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" id="bEmail" placeholder="you@example.com"/>
+        </div>
+      </div>
+
+      <div class="booking-form-row">
+        <div class="form-group">
+          <label>Service</label>
+          <select id="bService">
+            <option value="">Choose a service…</option>
+            <option value="Classic Cut – R180">Classic Cut – R180</option>
+            <option value="Hot Towel Shave – R220">Hot Towel Shave – R220</option>
+            <option value="The Full Works – R390">The Full Works – R390</option>
+            <option value="Beard Sculpt – R150">Beard Sculpt – R150</option>
+            <option value="Fade & Design – R250">Fade &amp; Design – R250</option>
+            <option value="Scalp Treatment – R130">Scalp Treatment – R130</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred barber</label>
+          <select id="bBarber">
+            <option value="Any available">Any available</option>
+            <option value="Marcus">Marcus</option>
+            <option value="Jayd">Jayd</option>
+            <option value="Themba">Themba</option>
+            <option value="Leon">Leon</option>
+            <option value="Sipho">Sipho</option>
+            <option value="Deon">Deon</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="booking-form-row three">
+        <div class="form-group">
+          <label>Preferred date</label>
+          <input type="date" id="bDate"/>
+        </div>
+        <div class="form-group">
+          <label>Preferred time</label>
+          <select id="bTime">
+            <option value="">Select time…</option>
+            <option>08:00</option><option>08:30</option>
+            <option>09:00</option><option>09:30</option>
+            <option>10:00</option><option>10:30</option>
+            <option>11:00</option><option>11:30</option>
+            <option>12:00</option><option>12:30</option>
+            <option>13:00</option><option>13:30</option>
+            <option>14:00</option><option>14:30</option>
+            <option>15:00</option><option>15:30</option>
+            <option>16:00</option><option>16:30</option>
+            <option>17:00</option><option>17:30</option>
+            <option>18:00</option><option>18:30</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Notes (optional)</label>
+          <input type="text" id="bNotes" placeholder="Anything we should know?"/>
+        </div>
+      </div>
+
+      <!-- Notification preference -->
+      <p style="font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(245,239,224,0.4);margin-bottom:0.8rem;">Send my confirmation via</p>
+      <div class="booking-notify-row">
+        <label class="notify-option checked" id="notifyWA">
+          <input type="checkbox" id="chkWA" checked onchange="toggleNotify('notifyWA',this)"/>
+          <span class="no-icon">💬</span> WhatsApp
+        </label>
+        <label class="notify-option checked" id="notifyEM">
+          <input type="checkbox" id="chkEM" checked onchange="toggleNotify('notifyEM',this)"/>
+          <span class="no-icon">✉️</span> Email
+        </label>
+      </div>
+
+      <p class="booking-note">✦ This is a showcase — no real messages are sent. Confirmation will open your WhatsApp / email app pre-filled.</p>
+
+      <button class="book-submit-btn" onclick="submitBooking()">Confirm My Appointment →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ THANK YOU MODAL ══ -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-box">
+    <button class="modal-close-x" onclick="closeModal()">✕</button>
+    <span class="modal-icon">💈</span>
+    <div class="modal-title">You're all booked!</div>
+    <p class="modal-msg">Thank you for choosing The Long Street Blade. We can't wait to have you in the chair — prepare to leave looking legendary.</p>
+    <p class="modal-detail" id="modalDetail">— Your slot has been reserved —</p>
+    <div class="modal-sent-badges" id="modalBadges"></div>
+    <button class="modal-close-btn" onclick="closeModal()">Sounds great!</button>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div>
+    <span class="section-label">✦ Find us</span>
+    <h2 class="section-title">Come see <em>us</em></h2>
+    <p class="section-sub">No apps, no fuss. Walk-ins welcome but appointments get priority — call or WhatsApp us to lock in your slot.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-val">142 Long Street, Cape Town City Bowl<br/>Western Cape, 8001</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone / WhatsApp</div>
+          <div class="contact-val">+27 21 423 7890</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="98f0fdf4f4f7d8ecf0fdf4f7f6ffebeceafdfdecfaf4f9fcfdb6fbf7b6e2f9">[email&#160;protected]</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Trading Hours</div>
+          <table class="hours-table">
+            <tr><td>Monday – Friday</td><td>08:00 – 19:00</td></tr>
+            <tr><td>Saturday</td><td>08:00 – 17:00</td></tr>
+            <tr><td>Sunday</td><td>10:00 – 14:00</td></tr>
+            <tr><td class="closed">Public Holidays</td><td class="closed">Closed</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="map-placeholder">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3310.235!2d18.4182!3d-33.9249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1dcc676a9ca5e8cd%3A0x8e6e3c5e5e5e5e5e!2sLong%20Street%2C%20Cape%20Town!5e0!3m2!1sen!2sza!4v1700000000000"
+        allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+    <div style="margin-top:1.5rem;">
+      <a href="tel:+27214237890" class="btn-primary" style="display:block;text-align:center;">📞 Call to Book</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">The Long Street Blade</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 The Long Street Blade · Cape Town · All rights reserved</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // ── STAR PICKER ──
+  const stars = document.querySelectorAll('#starPicker span');
+  let selectedRating = 0;
+
+  stars.forEach(star => {
+    star.addEventListener('mouseover', () => highlightStars(+star.dataset.val));
+    star.addEventListener('mouseout', () => highlightStars(selectedRating));
+    star.addEventListener('click', () => {
+      selectedRating = +star.dataset.val;
+      document.getElementById('ratingVal').value = selectedRating;
+      highlightStars(selectedRating);
+    });
+  });
+
+  function highlightStars(n) {
+    stars.forEach(s => s.classList.toggle('active', +s.dataset.val <= n));
+  }
+
+  // ── REVIEW FORM SUBMIT ──
+  function submitReview() {
+    const name = document.getElementById('rName').value.trim();
+    const service = document.getElementById('rService').value;
+    const text = document.getElementById('rText').value.trim();
+    const rating = document.getElementById('ratingVal').value;
+
+    if (!name || !text || rating === '0') {
+      alert('Please fill in your name, select a star rating, and write a review.');
+      return;
+    }
+
+    const success = document.getElementById('formSuccess');
+    success.style.display = 'block';
+    document.getElementById('rName').value = '';
+    document.getElementById('rService').value = '';
+    document.getElementById('rText').value = '';
+    selectedRating = 0;
+    highlightStars(0);
+    document.getElementById('ratingVal').value = '0';
+
+    setTimeout(() => { success.style.display = 'none'; }, 5000);
+  }
+
+  // ── SMOOTH NAV HIGHLIGHT on scroll ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // ── BOOKING FORM ──
+  function toggleNotify(labelId, checkbox) {
+    document.getElementById(labelId).classList.toggle('checked', checkbox.checked);
+  }
+
+  function submitBooking() {
+    const firstName = document.getElementById('bFirstName').value.trim();
+    const lastName  = document.getElementById('bLastName').value.trim();
+    const phone     = document.getElementById('bPhone').value.trim();
+    const email     = document.getElementById('bEmail').value.trim();
+    const service   = document.getElementById('bService').value;
+    const barber    = document.getElementById('bBarber').value;
+    const date      = document.getElementById('bDate').value;
+    const time      = document.getElementById('bTime').value;
+    const notes     = document.getElementById('bNotes').value.trim();
+    const sendWA    = document.getElementById('chkWA').checked;
+    const sendEM    = document.getElementById('chkEM').checked;
+
+    if (!firstName || !lastName || !service || !date || !time) {
+      alert('Please fill in your name, service, date, and time to continue.');
+      return;
+    }
+    if (!phone && !email) {
+      alert('Please provide at least a phone number or email address so we can confirm your booking.');
+      return;
+    }
+
+    const fullName   = firstName + ' ' + lastName;
+    const prettyDate = new Date(date).toLocaleDateString('en-ZA', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    const msgLines   = [
+      '✂️ *New Booking – The Long Street Blade*',
+      '',
+      `👤 Name: ${fullName}`,
+      `📅 Date: ${prettyDate}`,
+      `⏰ Time: ${time}`,
+      `💈 Service: ${service}`,
+      `🧑‍🎨 Barber: ${barber}`,
+      notes ? `📝 Notes: ${notes}` : '',
+    ].filter(l => l !== undefined);
+    const waMsg   = encodeURIComponent(msgLines.join('\n'));
+    const subject = encodeURIComponent(`Appointment Request – ${fullName}`);
+    const body    = encodeURIComponent(msgLines.join('\n'));
+
+    const badges  = [];
+
+    if (sendWA && phone) {
+      const cleanPhone = phone.replace(/\D/g, '');
+      window.open(`https://wa.me/27823456789?text=${waMsg}`, '_blank');
+      badges.push('<span class="sent-badge wa">💬 WhatsApp sent</span>');
+    }
+    if (sendEM && email) {
+      window.open(`mailto:bookings@longstreetblade.co.za?subject=${subject}&body=${body}`, '_blank');
+      badges.push('<span class="sent-badge em">✉️ Email opened</span>');
+    }
+    if (!sendWA && !sendEM) {
+      badges.push('<span class="sent-badge em">📋 Booking recorded</span>');
+    }
+
+    // Update modal detail
+    document.getElementById('modalDetail').textContent =
+      `${service} · ${prettyDate} at ${time} · with ${barber}`;
+    document.getElementById('modalBadges').innerHTML = badges.join('');
+
+    // Show modal
+    document.getElementById('bookingModal').classList.add('active');
+
+    // Reset form
+    ['bFirstName','bLastName','bPhone','bEmail','bNotes'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('bService').value = '';
+    document.getElementById('bBarber').value = 'Any available';
+    document.getElementById('bDate').value   = '';
+    document.getElementById('bTime').value   = '';
+  }
+
+  function closeModal() {
+    document.getElementById('bookingModal').classList.remove('active');
+  }
+
+  // Close modal on overlay click
+  document.getElementById('bookingModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+</script>
+</body>
+</html>
